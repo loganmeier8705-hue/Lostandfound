@@ -1,18 +1,37 @@
 <!doctype html>
+
 <html lang="en">
     <head>
         <!-- Author: Logan Meier -->
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
         <title>Browse items | UofSC Lost &amp; Found</title>
-        <link rel="stylesheet" href="styles.css" />
+        <link href="styles.css" rel="stylesheet">
         <style>
+            /* Page notes explain which features are demonstrations */
             .sample-note {
-                font-size: 0.8rem;
+                font-size: 0.875rem;
+                padding: 12px;
+                background-color: #f8f4ed;
+                border-radius: 8px;
             }
         </style>
+        <meta
+            content="Search sample found items by name, location, or description and filter by item tags on UofSC Lost and Found."
+            name="description">
+        <meta content="Logan Meier" name="author">
+        <meta content="#781936" name="theme-color">
+        <script defer="" src="browse.js"></script>
+        <noscript>
+            <style>
+                .browse-controls {
+                    display: none;
+                }
+            </style>
+        </noscript>
     </head>
-    <body>
+    <body class="browse-page">
+        <a class="skip-link" href="#main-content">Skip to main content</a>
         <header class="site-header">
             <div class="header-inner">
                 <a class="brand" href="index.html">
@@ -32,60 +51,197 @@
                 </div>
             </div>
         </header>
-        <main class="wrap page-main">
-            <h1 class="page-title">Anything here familiar?</h1>
-            <p class="intro">Browse missing belongings reported around campus.</p>
-            <p class="sample-note">
-                Note: These are not actual data entries because I don't know how to do that yet.
-            </p>
-            <div class="item-grid">
-                <article class="item-card">
+        <main class="wrap page-main" id="main-content">
+            <div class="browse-intro">
+                <h1 class="page-title">Anything here familiar?</h1>
+                <p class="intro">
+                    Search found items by name, location, or description. Choose tags to narrow the
+                    results.
+                </p>
+                <p class="sample-note">
+                    Sample listings for a class project. Reports submitted through the demo forms
+                    are not saved.
+                </p>
+            </div>
+            <section aria-labelledby="search-heading" class="browse-controls">
+                <h2 id="search-heading">Find your item</h2>
+                <label for="item-search">Search items</label>
+                <input
+                    aria-controls="item-results"
+                    id="item-search"
+                    placeholder="Try calculator, Apple, or Russell House"
+                    type="search">
+                <fieldset>
+                    <legend>Filter by tags</legend>
+                    <p id="tag-help">
+                        Select one or more tags. Items matching any selected tag will appear.
+                    </p>
+                    <div aria-describedby="tag-help" class="tag-options" id="tag-options">
+                        <label>
+                            <input type="checkbox" value="AirPods">
+                            AirPods
+                        </label>
+                        <label>
+                            <input type="checkbox" value="AirPods Pro 2">
+                            AirPods Pro 2
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Apple">
+                            Apple
+                        </label>
+                        <label>
+                            <input type="checkbox" value="calculator">
+                            calculator
+                        </label>
+                        <label>
+                            <input type="checkbox" value="car keys">
+                            car keys
+                        </label>
+                        <label>
+                            <input type="checkbox" value="earbuds">
+                            earbuds
+                        </label>
+                        <label>
+                            <input type="checkbox" value="graphing calculator">
+                            graphing calculator
+                        </label>
+                        <label>
+                            <input type="checkbox" value="key fob">
+                            key fob
+                        </label>
+                        <label>
+                            <input type="checkbox" value="keys">
+                            keys
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Texas Instruments">
+                            Texas Instruments
+                        </label>
+                        <label>
+                            <input type="checkbox" value="TI-84">
+                            TI-84
+                        </label>
+                        <label>
+                            <input type="checkbox" value="Toyota">
+                            Toyota
+                        </label>
+                        <label>
+                            <input type="checkbox" value="wireless">
+                            wireless
+                        </label>
+                        <label>
+                            <input type="checkbox" value="wireless earbuds">
+                            wireless earbuds
+                        </label>
+                    </div>
+                </fieldset>
+                <button class="btn-outline" id="clear-filters" type="button">
+                    Clear search and tags
+                </button>
+                <p aria-atomic="true" aria-live="polite" id="results-count" role="status"></p>
+            </section>
+            <noscript>
+                <p>All items are shown below. Enable JavaScript to use search and tag filters.</p>
+            </noscript>
+            <div class="item-grid" id="item-results">
+                <article
+                    class="item-card"
+                    data-tags="TI-84|calculator|Texas Instruments|graphing calculator"
+                >
                     <a
+                        aria-label="View found TI-84 calculator"
                         class="image-link"
                         href="entries/calc.html"
-                        aria-label="View TI-84 calculator"
                     >
-                        <img src="images/garnet.png" alt="" />
+                        <img
+                            alt="Image placeholder for TI-84 calculator"
+                            decoding="async"
+                            height="800"
+                            loading="lazy"
+                            src="images/calc.png"
+                            style="object-position: center"
+                            width="1120">
                         <span class="badge">FOUND</span>
                     </a>
                     <div class="card-copy">
                         <p class="eyebrow">Electronics</p>
-                        <h3><a href="entries/calc.html">TI-84 calculator</a></h3>
+                        <h2><a href="entries/calc.html">TI-84 calculator</a></h2>
                         <p>Sitting on a pulled out chair at a study table on the main floor.</p>
+                        <ul aria-label="Item tags" class="item-tags">
+                            <li>TI-84</li>
+                            <li>calculator</li>
+                            <li>Texas Instruments</li>
+                            <li>graphing calculator</li>
+                        </ul>
                         <div class="card-meta">
                             Thomas Cooper Library
                             <small>September 26, 2026</small>
                         </div>
                     </div>
                 </article>
-                <article class="item-card">
+                <article
+                    class="item-card"
+                    data-tags="AirPods|AirPods Pro 2|Apple|wireless|earbuds|wireless earbuds"
+                >
                     <a
+                        aria-label="View found AirPods Pro 2 case"
                         class="image-link"
                         href="entries/airpods.html"
-                        aria-label="View Airpods 2 pro case"
                     >
-                        <img src="images/garnet.png" alt="" />
+                        <img
+                            alt="Image placeholder for AirPods Pro 2 case"
+                            decoding="async"
+                            height="800"
+                            loading="lazy"
+                            src="images/airpods.png"
+                            style="object-position: center"
+                            width="1120">
                         <span class="badge">FOUND</span>
                     </a>
                     <div class="card-copy">
                         <p class="eyebrow">Electronics</p>
-                        <h3><a href="entries/airpods.html">Airpods 2 pro case</a></h3>
+                        <h2><a href="entries/airpods.html">AirPods Pro 2 case</a></h2>
                         <p>Left at a table at The Wired Cafe.</p>
+                        <ul aria-label="Item tags" class="item-tags">
+                            <li>AirPods</li>
+                            <li>AirPods Pro 2</li>
+                            <li>Apple</li>
+                            <li>wireless</li>
+                            <li>earbuds</li>
+                            <li>wireless earbuds</li>
+                        </ul>
                         <div class="card-meta">
                             Swearingen Engineering Center
                             <small>September 28, 2026</small>
                         </div>
                     </div>
                 </article>
-                <article class="item-card">
-                    <a class="image-link" href="entries/keyfob.html" aria-label="View Toyota key fob">
-                        <img src="images/garnet.png" alt="" />
+                <article class="item-card" data-tags="Toyota|key fob|keys|car keys">
+                    <a
+                        aria-label="View found Toyota key fob"
+                        class="image-link"
+                        href="entries/keyfob.html"
+                    >
+                        <img
+                            alt="Image placeholder for Toyota key fob"
+                            decoding="async"
+                            height="800"
+                            loading="lazy"
+                            src="images/keyfob.png"
+                            style="object-position: center"
+                            width="1120">
                         <span class="badge">FOUND</span>
                     </a>
                     <div class="card-copy">
                         <p class="eyebrow">Keys</p>
-                        <h3><a href="entries/keyfob.html">Toyota key fob</a></h3>
+                        <h2><a href="entries/keyfob.html">Toyota key fob</a></h2>
                         <p>Left at the food court in Russell House near the Panda Express.</p>
+                        <ul aria-label="Item tags" class="item-tags">
+                            <li>Toyota</li>
+                            <li>key fob</li>
+                            <li>keys</li>
+                            <li>car keys</li>
+                        </ul>
                         <div class="card-meta">
                             Russell House
                             <small>September 29, 2026</small>
@@ -93,10 +249,13 @@
                     </div>
                 </article>
             </div>
+            <p hidden="" id="no-results">
+                No items match your search and tags. Try a different word or clear the filters.
+            </p>
         </main>
         <footer>
             <p>
-                &copy; 2026 UofSC Lost &amp; Found
+                © 2026 UofSC Lost &amp; Found
                 <span>Logan Meier</span>
             </p>
         </footer>
