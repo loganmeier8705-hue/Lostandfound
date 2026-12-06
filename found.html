@@ -1,19 +1,30 @@
 <!doctype html>
+
 <html lang="en">
     <head>
         <!-- Author: Logan Meier -->
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
         <title>Report found | UofSC Lost &amp; Found</title>
-        <link rel="stylesheet" href="styles.css" />
-        <script src="validation.js" defer></script>
+        <link href="styles.css" rel="stylesheet">
+        <script defer="" src="validation.js"></script>
         <style>
+            /* Page notes explain which features are demonstrations */
             .sample-note {
-                font-size: 0.8rem;
+                font-size: 0.875rem;
+                padding: 12px;
+                background-color: #f8f4ed;
+                border-radius: 8px;
             }
         </style>
+        <meta
+            content="Describe an item found on the UofSC campus using this demo report form with email, date, and photo validation."
+            name="description">
+        <meta content="Logan Meier" name="author">
+        <meta content="#781936" name="theme-color">
     </head>
     <body>
+        <a class="skip-link" href="#main-content">Skip to main content</a>
         <header class="site-header">
             <div class="header-inner">
                 <a class="brand" href="index.html">
@@ -28,46 +39,51 @@
                     <a href="index.html#how-it-works">How it works</a>
                 </nav>
                 <div class="header-actions">
-                    <a class="btn-outline" href="found.html">Report found</a>
+                    <a aria-current="page" class="btn-outline" href="found.html">Report found</a>
                     <a class="btn" href="lost.html">Report lost</a>
                 </div>
             </div>
         </header>
-        <main class="wrap page-main form-layout">
+        <main class="wrap page-main form-layout" id="main-content">
             <aside>
                 <h1 class="page-title">
                     Report a
-                    <br />
+                    <br>
                     found item.
                 </h1>
                 <p class="intro">Share where you found the item, a picture, and some basic tags</p>
             </aside>
             <div>
-                <form data-validate>
+                <form data-validate="">
                     <p class="sample-note">
                         Demo only: Entries are not saved or sent. All fields are required except
                         tags and photo.
                     </p>
-
                     <div class="form-group">
                         <label for="found-name">Your Name</label>
-                        <input type="text" id="found-name" name="name" required />
+                        <input
+                            autocomplete="name"
+                            id="found-name"
+                            name="name"
+                            required=""
+                            type="text">
                     </div>
-
                     <div class="form-group">
                         <label for="found-email">Email</label>
-                        <input type="email" id="found-email" name="email" required />
+                        <input
+                            autocomplete="email"
+                            id="found-email"
+                            name="email"
+                            required=""
+                            type="email">
                     </div>
-
                     <div class="form-group">
                         <label for="found-item">Item Name/Brand/Model</label>
-                        <input type="text" id="found-item" name="item" required />
+                        <input id="found-item" name="item" required="" type="text">
                     </div>
-
                     <div class="form-group">
                         <label for="found-category">Category</label>
-
-                        <select id="found-category" name="category" required>
+                        <select id="found-category" name="category" required="">
                             <option value="">Select a category</option>
                             <option value="electronics">Electronics</option>
                             <option value="clothing">Clothing</option>
@@ -76,17 +92,14 @@
                             <option value="other">Other</option>
                         </select>
                     </div>
-
                     <div class="form-group">
                         <label for="found-location">Location Found</label>
-                        <input type="text" id="found-location" name="location" required />
+                        <input id="found-location" name="location" required="" type="text">
                     </div>
-
                     <div class="form-group">
                         <label for="found-date">Date Found</label>
-                        <input type="date" id="found-date" name="date" required />
+                        <input id="found-date" name="date" required="" type="date">
                     </div>
-
                     <div class="form-group">
                         <label for="found-description">
                             Tags for search purposes (optional, separated by commas)
@@ -94,29 +107,25 @@
                         <textarea
                             id="found-description"
                             name="tags"
-                            rows="3"
                             placeholder="Airpods, Airpods Pro 2, Apple, wireless, earbuds, wireless earbuds"
+                            rows="3"
                         ></textarea>
                     </div>
-
                     <div class="form-group">
                         <label for="found-photo">Upload Photo (optional, max 5 MB)</label>
                         <input
                             accept="image/jpeg,image/png,image/webp,image/gif"
-                            type="file"
                             id="found-photo"
                             name="photo"
-                        />
+                            type="file">
                     </div>
-
                     <button type="submit">Submit Found Item</button>
-
                     <p
-                        id="form-status"
-                        class="form-status"
-                        role="status"
                         aria-live="polite"
-                        hidden
+                        class="form-status"
+                        hidden=""
+                        id="form-status"
+                        role="status"
                     ></p>
                     <noscript><p>Enable JavaScript to use this validation demo.</p></noscript>
                 </form>
@@ -124,7 +133,7 @@
         </main>
         <footer>
             <p>
-                &copy; 2026 UofSC Lost &amp; Found
+                © 2026 UofSC Lost &amp; Found
                 <span>Logan Meier</span>
             </p>
         </footer>
