@@ -1,18 +1,29 @@
 <!doctype html>
+
 <html lang="en">
     <head>
         <!-- Author: Logan Meier -->
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
         <title>Home | UofSC Lost &amp; Found</title>
-        <link rel="stylesheet" href="styles.css" />
+        <link href="styles.css" rel="stylesheet">
         <style>
+            /* Page notes explain which features are demonstrations */
             .sample-note {
-                font-size: 0.8rem;
+                font-size: 0.875rem;
+                padding: 12px;
+                background-color: #f8f4ed;
+                border-radius: 8px;
             }
         </style>
+        <meta
+            content="Find lost belongings around the University of South Carolina campus. Browse sample found items or try a lost or found report."
+            name="description">
+        <meta content="Logan Meier" name="author">
+        <meta content="#781936" name="theme-color">
     </head>
-    <body>
+    <body class="home-page">
+        <a class="skip-link" href="#main-content">Skip to main content</a>
         <header class="site-header">
             <div class="header-inner">
                 <a class="brand" href="index.html">
@@ -32,91 +43,170 @@
                 </div>
             </div>
         </header>
-        <main>
-            <section class="hero wrap">
+        <main id="main-content">
+            <section aria-labelledby="hero-title" class="hero wrap">
+                <img
+                    alt="Image placeholder for Russell House"
+                    class="hero-image"
+                    fetchpriority="high"
+                    height="900"
+                    src="images/russell-house.png"
+                    style="object-position: center"
+                    width="1600">
                 <div class="hero-copy">
-                    <h1>
+                    <h1 id="hero-title">
                         Lost something?
-                        <br />
+                        <br>
                         Don't panic.
-                        <span class="hero-aside">(Because it's probably at Russell.)</span>
+                        <span class="hero-aside"
+                            >(Because it's probably at Russell.)</span
+                        >
                     </h1>
                     <p class="intro">
-                        The first place to look when you lose something on campus and the first
-                        place to go when you need to get in touch with the former.
+                        Lost something on campus? Start with the listings below.
+                        Search by item or location to see whether something
+                        looks familiar.
                     </p>
                     <div class="hero-actions">
                         <a class="btn" href="items.html">Find my item</a>
-                        <a class="btn-outline" href="lost.html">Report a missing item</a>
+                        <a class="btn-outline" href="lost.html"
+                            >Report a missing item</a
+                        >
                     </div>
-                </div>
-                <div class="hero-visual">
-                    <div class="arch"><img src="images/garnet.png" alt="" /></div>
                 </div>
             </section>
             <section class="recent wrap">
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">Recently Reported</p>
-                        <h2>Anything here familiar?</h2>
+                <div class="recent-intro">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Recently Reported</p>
+                            <h2>Anything here familiar?</h2>
+                        </div>
+                        <a class="btn-outline" href="items.html"
+                            >Browse all items</a
+                        >
                     </div>
-                    <a class="btn-outline" href="items.html">Browse all items</a>
+                    <p class="sample-note">
+                        Sample listings for a class project. Reports submitted
+                        through the demo forms are not saved.
+                    </p>
                 </div>
-                <p class="sample-note">
-                    Note: These are not actual data entries because I don't know how to do that yet.
-                </p>
                 <div class="item-grid">
-                    <article class="item-card">
+                    <article
+                        class="item-card"
+                        data-tags="TI-84|calculator|Texas Instruments|graphing calculator"
+                    >
                         <a
+                            aria-label="View found TI-84 calculator"
                             class="image-link"
                             href="entries/calc.html"
-                            aria-label="View TI-84 calculator"
                         >
-                            <img src="images/garnet.png" alt="" />
+                            <img
+                                alt="Image placeholder for TI-84 calculator"
+                                decoding="async"
+                                height="800"
+                                loading="lazy"
+                                src="images/calc.png"
+                                style="object-position: center"
+                                width="1120">
                             <span class="badge">FOUND</span>
                         </a>
                         <div class="card-copy">
                             <p class="eyebrow">Electronics</p>
-                            <h3><a href="entries/calc.html">TI-84 calculator</a></h3>
-                            <p>Sitting on a pulled out chair at a study table on the main floor.</p>
+                            <h3>
+                                <a href="entries/calc.html">TI-84 calculator</a>
+                            </h3>
+                            <p>
+                                Sitting on a pulled out chair at a study table
+                                on the main floor.
+                            </p>
+                            <ul aria-label="Item tags" class="item-tags">
+                                <li>TI-84</li>
+                                <li>calculator</li>
+                                <li>Texas Instruments</li>
+                                <li>graphing calculator</li>
+                            </ul>
                             <div class="card-meta">
                                 Thomas Cooper Library
                                 <small>September 26, 2026</small>
                             </div>
                         </div>
                     </article>
-                    <article class="item-card">
+                    <article
+                        class="item-card"
+                        data-tags="AirPods|AirPods Pro 2|Apple|wireless|earbuds|wireless earbuds"
+                    >
                         <a
+                            aria-label="View found AirPods Pro 2 case"
                             class="image-link"
                             href="entries/airpods.html"
-                            aria-label="View Airpods 2 pro case"
                         >
-                            <img src="images/garnet.png" alt="" />
+                            <img
+                                alt="Image placeholder for AirPods Pro 2 case"
+                                decoding="async"
+                                height="800"
+                                loading="lazy"
+                                src="images/airpods.png"
+                                style="object-position: center"
+                                width="1120">
                             <span class="badge">FOUND</span>
                         </a>
                         <div class="card-copy">
                             <p class="eyebrow">Electronics</p>
-                            <h3><a href="entries/airpods.html">Airpods 2 pro case</a></h3>
+                            <h3>
+                                <a href="entries/airpods.html"
+                                    >AirPods Pro 2 case</a
+                                >
+                            </h3>
                             <p>Left at a table at The Wired Cafe.</p>
+                            <ul aria-label="Item tags" class="item-tags">
+                                <li>AirPods</li>
+                                <li>AirPods Pro 2</li>
+                                <li>Apple</li>
+                                <li>wireless</li>
+                                <li>earbuds</li>
+                                <li>wireless earbuds</li>
+                            </ul>
                             <div class="card-meta">
                                 Swearingen Engineering Center
                                 <small>September 28, 2026</small>
                             </div>
                         </div>
                     </article>
-                    <article class="item-card">
+                    <article
+                        class="item-card"
+                        data-tags="Toyota|key fob|keys|car keys"
+                    >
                         <a
+                            aria-label="View found Toyota key fob"
                             class="image-link"
                             href="entries/keyfob.html"
-                            aria-label="View Toyota key fob"
                         >
-                            <img src="images/garnet.png" alt="" />
+                            <img
+                                alt="Image placeholder for Toyota key fob"
+                                decoding="async"
+                                height="800"
+                                loading="lazy"
+                                src="images/keyfob.png"
+                                style="object-position: center"
+                                width="1120">
                             <span class="badge">FOUND</span>
                         </a>
                         <div class="card-copy">
                             <p class="eyebrow">Keys</p>
-                            <h3><a href="entries/keyfob.html">Toyota key fob</a></h3>
-                            <p>Left at the food court in Russell House near the Panda Express.</p>
+                            <h3>
+                                <a href="entries/keyfob.html">Toyota key fob</a>
+                            </h3>
+                            <p>
+                                Left at the food court in Russell House near the
+                                Panda Express.
+                            </p>
+                            <ul aria-label="Item tags" class="item-tags">
+                                <li>Toyota</li>
+                                <li>key fob</li>
+                                <li>keys</li>
+                                <li>car keys</li>
+                            </ul>
                             <div class="card-meta">
                                 Russell House
                                 <small>September 29, 2026</small>
@@ -133,16 +223,23 @@
                     </div>
                     <div class="step">
                         <span>Step 1</span>
-                        <p>Tags for search purposes, last known location, etc.</p>
+                        <p>
+                            Describe the item and where you last saw it. The
+                            report forms are a demo and do not save entries.
+                        </p>
                     </div>
                     <div class="step">
                         <span>Step 2</span>
-                        <p>Use the browser to see if there's a matching description</p>
+                        <p>
+                            Browse the sample listings. Use the search bar and
+                            tags to narrow down the items.
+                        </p>
                     </div>
                     <div class="step">
                         <span>Step 3</span>
                         <p>
-                            Get in touch with the current holder (with proof) and have it returned
+                            If you find a match, check its details. Contact
+                            details are not available in this class demo.
                         </p>
                     </div>
                 </div>
@@ -150,7 +247,7 @@
         </main>
         <footer>
             <p>
-                &copy; 2026 UofSC Lost &amp; Found
+                © 2026 UofSC Lost &amp; Found
                 <span>Logan Meier</span>
             </p>
         </footer>
