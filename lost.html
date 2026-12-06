@@ -1,19 +1,30 @@
 <!doctype html>
+
 <html lang="en">
     <head>
         <!-- Author: Logan Meier -->
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
         <title>Report lost | UofSC Lost &amp; Found</title>
-        <link rel="stylesheet" href="styles.css" />
-        <script src="validation.js" defer></script>
+        <link href="styles.css" rel="stylesheet">
+        <script defer="" src="validation.js"></script>
         <style>
+            /* Page notes explain which features are demonstrations */
             .sample-note {
-                font-size: 0.8rem;
+                font-size: 0.875rem;
+                padding: 12px;
+                background-color: #f8f4ed;
+                border-radius: 8px;
             }
         </style>
+        <meta
+            content="Describe a lost item on the UofSC campus using this demo report form with email, date, and photo validation."
+            name="description">
+        <meta content="Logan Meier" name="author">
+        <meta content="#781936" name="theme-color">
     </head>
     <body>
+        <a class="skip-link" href="#main-content">Skip to main content</a>
         <header class="site-header">
             <div class="header-inner">
                 <a class="brand" href="index.html">
@@ -29,15 +40,15 @@
                 </nav>
                 <div class="header-actions">
                     <a class="btn-outline" href="found.html">Report found</a>
-                    <a class="btn" href="lost.html">Report lost</a>
+                    <a aria-current="page" class="btn" href="lost.html">Report lost</a>
                 </div>
             </div>
         </header>
-        <main class="wrap page-main form-layout">
+        <main class="wrap page-main form-layout" id="main-content">
             <aside>
                 <h1 class="page-title">
                     Report a
-                    <br />
+                    <br>
                     lost item.
                 </h1>
                 <p class="intro">
@@ -45,31 +56,36 @@
                 </p>
             </aside>
             <div>
-                <form data-validate>
+                <form data-validate="">
                     <p class="sample-note">
                         Demo only: Entries are not saved or sent. All fields are required except
                         tags and photo.
                     </p>
-
                     <div class="form-group">
                         <label for="lost-name">Your Name</label>
-                        <input type="text" id="lost-name" name="name" required />
+                        <input
+                            autocomplete="name"
+                            id="lost-name"
+                            name="name"
+                            required=""
+                            type="text">
                     </div>
-
                     <div class="form-group">
                         <label for="lost-email">Email</label>
-                        <input type="email" id="lost-email" name="email" required />
+                        <input
+                            autocomplete="email"
+                            id="lost-email"
+                            name="email"
+                            required=""
+                            type="email">
                     </div>
-
                     <div class="form-group">
                         <label for="lost-item">Item Name/Brand/Model</label>
-                        <input type="text" id="lost-item" name="item" required />
+                        <input id="lost-item" name="item" required="" type="text">
                     </div>
-
                     <div class="form-group">
                         <label for="lost-category">Category</label>
-
-                        <select id="lost-category" name="category" required>
+                        <select id="lost-category" name="category" required="">
                             <option value="">Select a category</option>
                             <option value="electronics">Electronics</option>
                             <option value="clothing">Clothing</option>
@@ -78,17 +94,14 @@
                             <option value="other">Other</option>
                         </select>
                     </div>
-
                     <div class="form-group">
                         <label for="lost-location">Last Seen Location</label>
-                        <input type="text" id="lost-location" name="location" required />
+                        <input id="lost-location" name="location" required="" type="text">
                     </div>
-
                     <div class="form-group">
                         <label for="lost-date">Date Lost</label>
-                        <input type="date" id="lost-date" name="date" required />
+                        <input id="lost-date" name="date" required="" type="date">
                     </div>
-
                     <div class="form-group">
                         <label for="lost-description">
                             Tags for search purposes (optional, separated by commas)
@@ -96,29 +109,25 @@
                         <textarea
                             id="lost-description"
                             name="tags"
-                            rows="3"
                             placeholder="Airpods, Airpods Pro 2, Apple, wireless, earbuds, wireless earbuds"
+                            rows="3"
                         ></textarea>
                     </div>
-
                     <div class="form-group">
                         <label for="lost-photo">Upload Photo (optional, max 5 MB)</label>
                         <input
                             accept="image/jpeg,image/png,image/webp,image/gif"
-                            type="file"
                             id="lost-photo"
                             name="photo"
-                        />
+                            type="file">
                     </div>
-
                     <button type="submit">Submit lost item</button>
-
                     <p
-                        id="form-status"
-                        class="form-status"
-                        role="status"
                         aria-live="polite"
-                        hidden
+                        class="form-status"
+                        hidden=""
+                        id="form-status"
+                        role="status"
                     ></p>
                     <noscript><p>Enable JavaScript to use this validation demo.</p></noscript>
                 </form>
@@ -126,7 +135,7 @@
         </main>
         <footer>
             <p>
-                &copy; 2026 UofSC Lost &amp; Found
+                © 2026 UofSC Lost &amp; Found
                 <span>Logan Meier</span>
             </p>
         </footer>
