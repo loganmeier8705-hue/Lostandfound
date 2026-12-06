@@ -1,9 +1,10 @@
 /* Author: Logan Meier — plain CSS, no build tools required. */
+/* Site colors and shared defaults */
 :root {
     --cream: #f8f4ed;
     --garnet: #781936;
     --ink: #4b1127;
-    --muted: #786b6b;
+    --muted: #665858;
     --line: #e8dadc;
     --gold: #ead293;
 }
@@ -31,6 +32,7 @@ a {
 
 img {
     max-width: 100%;
+    height: auto;
     display: block;
 }
 
@@ -67,6 +69,7 @@ h3 {
     padding-right: 32px;
 }
 
+/* Shared header and navigation */
 .site-header {
     border-bottom: 1px solid var(--line);
 }
@@ -86,17 +89,6 @@ h3 {
     text-decoration: none;
     font-family: Georgia, serif;
     font-size: 23px;
-}
-
-.brand-mark {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    background: var(--garnet);
-    color: white;
-    border-radius: 50%;
-    box-shadow: 0 4px 12px #78193625;
 }
 
 .brand-sub {
@@ -132,6 +124,7 @@ nav a[aria-current] {
     flex-wrap: wrap;
 }
 
+/* Buttons and keyboard focus */
 .btn,
 .btn-outline {
     display: inline-block;
@@ -171,7 +164,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid #b88636;
+    outline: 3px solid #99651e;
     outline-offset: 4px;
 }
 
@@ -183,95 +176,16 @@ textarea:focus-visible {
     margin-bottom: 18px;
 }
 
-.hero {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    align-items: center;
-    gap: 60px;
-    padding-top: 72px;
-    padding-bottom: 86px;
-}
-
 .hero h1 {
     font-size: clamp(45px, 5.7vw, 76px);
     letter-spacing: -3px;
     margin-bottom: 30px;
 }
 
-.hero h1 em {
-    color: #a52b50;
-    font-weight: normal;
-}
-
 .intro {
     color: var(--muted);
     max-width: 480px;
     margin-bottom: 28px;
-}
-
-.popular {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 25px;
-    margin-bottom: 0;
-}
-
-.popular strong {
-    color: #9a2446;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    margin-right: 14px;
-}
-
-.hero-visual {
-    position: relative;
-    padding: 10px 18px 28px;
-}
-
-.arch {
-    border: 22px solid var(--garnet);
-    border-bottom-width: 25px;
-    border-radius: 240px 240px 40px 40px;
-    transform: rotate(3deg);
-    overflow: hidden;
-    background: #e9dfcf;
-    box-shadow: 0 18px 28px #4b112710;
-}
-
-.arch img {
-    width: 100%;
-    height: 350px;
-    object-fit: cover;
-    transform: rotate(-3deg) scale(1.1);
-}
-
-.hero-tag {
-    position: absolute;
-    left: -15px;
-    bottom: 0;
-    background: white;
-    border-radius: 16px;
-    padding: 18px 22px;
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    box-shadow: 0 10px 25px #4b112720;
-    font-family: Georgia, serif;
-}
-
-.hero-tag > span {
-    background: #f1e0e5;
-    border-radius: 50%;
-    padding: 7px 13px;
-}
-
-.hero-tag small {
-    display: block;
-    font:
-        11px Arial,
-        sans-serif;
-    color: var(--muted);
-    margin-top: 5px;
 }
 
 .recent {
@@ -291,6 +205,7 @@ textarea:focus-visible {
     color: var(--muted);
 }
 
+/* Item cards and their images */
 .item-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -312,7 +227,7 @@ textarea:focus-visible {
 
 .image-link img {
     width: 100%;
-    aspect-ratio: 1.4;
+    aspect-ratio: 7 / 5;
     object-fit: cover;
 }
 
@@ -338,15 +253,15 @@ textarea:focus-visible {
     margin-bottom: 12px;
 }
 
-.card-copy h3 {
+.card-copy :is(h2, h3) {
     margin-bottom: 12px;
 }
 
-.card-copy h3 a {
+.card-copy :is(h2, h3) a {
     text-decoration: none;
 }
 
-.card-copy h3 a:hover {
+.card-copy :is(h2, h3) a:hover {
     text-decoration: underline;
 }
 
@@ -368,6 +283,7 @@ textarea:focus-visible {
     margin-top: 3px;
 }
 
+/* Homepage instructions */
 .how {
     background: #5c122b;
     color: white;
@@ -439,6 +355,7 @@ textarea:focus-visible {
     margin-bottom: 30px;
 }
 
+/* Item detail layout */
 .detail {
     background: white;
     border: 1px solid var(--line);
@@ -446,13 +363,6 @@ textarea:focus-visible {
     overflow: hidden;
     display: grid;
     grid-template-columns: 1fr 1.2fr;
-}
-
-.detail-image {
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    min-height: 450px;
 }
 
 .detail-copy {
@@ -500,16 +410,11 @@ dd {
     margin-top: 28px;
 }
 
+/* Lost and found forms */
 .form-layout {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
     gap: 65px;
-}
-
-.form-art {
-    max-width: 280px;
-    border-radius: 170px 170px 20px 20px;
-    margin-top: 32px;
 }
 
 form {
@@ -537,7 +442,7 @@ textarea {
     width: 100%;
     min-width: 0;
     padding: 12px 14px;
-    border: 1px solid #78193630;
+    border: 1px solid #8a6a75;
     border-radius: 10px;
     background: white;
     color: #332427;
@@ -564,6 +469,7 @@ button[type="submit"] {
     cursor: pointer;
 }
 
+/* Shared footer */
 footer {
     border-top: 1px solid var(--line);
     padding: 24px 32px;
@@ -584,6 +490,7 @@ footer p {
     color: white;
 }
 
+/* Tablet layout */
 @media (max-width: 900px) {
     .header-inner {
         flex-wrap: wrap;
@@ -601,20 +508,8 @@ footer p {
         justify-content: center;
     }
 
-    .hero {
-        gap: 25px;
-    }
-
     .hero h1 {
         letter-spacing: -2px;
-    }
-
-    .arch {
-        border-width: 15px;
-    }
-
-    .arch img {
-        height: 290px;
     }
 
     .how-inner {
@@ -629,11 +524,6 @@ footer p {
         grid-template-columns: 1fr;
     }
 
-    .detail-image {
-        min-height: 0;
-        max-height: 360px;
-    }
-
     .item-grid {
         gap: 15px;
     }
@@ -641,9 +531,9 @@ footer p {
     .card-copy {
         padding: 18px;
     }
-
 }
 
+/* Phone layout */
 @media (max-width: 600px) {
     .wrap,
     .header-inner,
@@ -665,31 +555,8 @@ footer p {
         font-size: 19px;
     }
 
-    .brand-mark {
-        width: 32px;
-        height: 32px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        padding-top: 40px;
-        padding-bottom: 50px;
-        gap: 40px;
-    }
-
     .hero h1 {
         font-size: 55px;
-    }
-
-    .hero-visual {
-        max-width: 380px;
-        margin: auto;
-        width: 100%;
-    }
-
-    .hero-tag {
-        left: 0;
-        padding: 15px;
     }
 
     .item-grid,
@@ -718,10 +585,6 @@ footer p {
         font-size: 35px;
     }
 
-    .form-art {
-        display: none;
-    }
-
     form,
     .detail-copy {
         padding: 24px;
@@ -739,7 +602,6 @@ footer p {
         flex-direction: column;
         gap: 5px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -750,9 +612,7 @@ footer p {
     * {
         transition: none !important;
     }
-
 }
-
 
 .hero-aside {
     display: block;
@@ -771,7 +631,6 @@ footer p {
     cursor: default;
     opacity: 0.75;
 }
-
 
 /* Form validation messages */
 .field-error {
@@ -801,3 +660,290 @@ footer p {
     color: #20552c;
 }
 
+/* Wide homepage photo with an opaque panel for reliable text contrast */
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    max-width: 1160px;
+    min-height: 640px;
+    margin: 32px auto;
+    padding: 48px 32px;
+    border-radius: 24px;
+    background: #eadfd7;
+}
+.hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero-copy {
+    width: 54%;
+    padding: 32px;
+    background: var(--cream);
+    border-radius: 16px;
+}
+.hero h1 {
+    font-size: clamp(40px, 4.8vw, 62px);
+    letter-spacing: -2px;
+}
+.hero-aside {
+    font-size: clamp(22px, 2.4vw, 30px);
+}
+
+/* Tags appear on the cards and can be selected above the results */
+.item-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+.item-tags li {
+    padding: 4px 9px;
+    background: #f5e9ed;
+    border-radius: 12px;
+    color: var(--ink);
+    font-size: 12px;
+}
+.card-copy :is(h2, h3) {
+    font-size: 23px;
+}
+.browse-controls {
+    padding: 24px;
+    margin: 24px 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: white;
+}
+.browse-controls h2 {
+    font-size: 26px;
+}
+.browse-controls fieldset {
+    border: 0;
+    padding: 0;
+    margin: 24px 0;
+    min-width: 0;
+}
+.browse-controls legend {
+    font-weight: bold;
+}
+#tag-help {
+    font-size: 14px;
+    color: var(--muted);
+}
+.tag-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.tag-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #8a6a75;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.tag-options input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--garnet);
+}
+.tag-options label:has(input:checked) {
+    background: #f5e9ed;
+    border-color: var(--garnet);
+}
+#results-count {
+    margin: 16px 0 0;
+    font-weight: bold;
+}
+#no-results {
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--line);
+}
+[hidden] {
+    display: none !important;
+}
+
+/* Skip link, wrapping and larger targets support keyboard and mobile users */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 10;
+    background: white;
+    padding: 12px;
+}
+.skip-link:focus {
+    top: 12px;
+}
+nav {
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+nav a,
+.back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+.btn,
+.btn-outline,
+button[type="submit"] {
+    min-height: 44px;
+}
+.card-copy,
+.detail-copy,
+.form-layout > *,
+.hero-copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+input,
+select,
+textarea {
+    font-size: 16px;
+}
+#main-content {
+    scroll-margin-top: 16px;
+}
+@media (max-width: 900px) {
+    .hero {
+        margin: 24px 20px;
+    }
+    .hero-copy {
+        width: 64%;
+        padding: 24px;
+    }
+    .form-layout {
+        grid-template-columns: 1fr;
+    }
+    .item-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 0;
+        margin: 20px;
+    }
+    .hero-image {
+        position: static;
+        z-index: auto;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+    .hero-copy {
+        width: 100%;
+        padding: 24px;
+        border-radius: 0;
+    }
+    .hero h1 {
+        font-size: clamp(34px, 9vw, 48px);
+        letter-spacing: -1px;
+    }
+    .hero-aside {
+        font-size: 23px;
+    }
+    .item-grid {
+        grid-template-columns: 1fr;
+    }
+    .browse-controls {
+        padding: 18px;
+    }
+    .header-inner {
+        gap: 16px;
+    }
+    .header-actions {
+        margin-left: 0;
+    }
+    nav {
+        justify-content: flex-start;
+        gap: 8px 16px;
+    }
+    .page-title,
+    .detail-copy .page-title {
+        font-size: 36px;
+    }
+    .detail-copy {
+        padding: 24px;
+    }
+    dl {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+    dd {
+        margin-bottom: 12px;
+    }
+}
+
+/* Browse Items has its own replaceable decorative background photo */
+.browse-page {
+    background-color: #e8ded5;
+    background-image: url("images/browse-background.png");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+.browse-page .site-header,
+.browse-page footer {
+    background-color: var(--cream);
+}
+.browse-intro {
+    padding: 28px;
+    border-radius: 16px;
+    background-color: var(--cream);
+}
+.browse-intro .sample-note {
+    margin-bottom: 0;
+}
+.browse-page noscript p {
+    padding: 16px;
+    background-color: var(--cream);
+}
+@media (max-width: 600px) {
+    .browse-intro {
+        padding: 20px;
+    }
+}
+
+/* Homepage background fills the full viewport width around the centered content */
+.home-page {
+    background: #d8c8bc url("images/home-background.png") center top / cover
+        no-repeat;
+}
+.home-page .site-header,
+.home-page footer {
+    background-color: var(--cream);
+}
+.home-page .recent-intro {
+    padding: 28px;
+    border-radius: 16px;
+    background-color: var(--cream);
+}
+.home-page .recent-intro .sample-note {
+    margin-bottom: 0;
+}
+.home-page .recent {
+    border-top: 0;
+}
+@media (max-width: 600px) {
+    .home-page .recent-intro {
+        padding: 20px;
+    }
+}
