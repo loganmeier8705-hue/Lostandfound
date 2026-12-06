@@ -1,2 +1,14 @@
-/* Compatibility stylesheet; all redesigned pages use styles.css. */
-@import url("styles.css");
+/* Item pages use this file alongside styles.css */
+/* Keep the entire shared 1120 x 800 photo visible without stretching */
+.detail-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 7 / 5;
+    object-fit: contain;
+    background-color: #eadfd7;
+}
+.detail > div:first-child {
+    display: flex;
+    align-items: center;
+    background-color: #eadfd7;
+}
